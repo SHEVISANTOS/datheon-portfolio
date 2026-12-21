@@ -17,6 +17,8 @@
   height: 180px;
   /* Makes screenshots of different sizes fill the same space */
   object-fit: cover;
+  /* Keep the top of website screenshots (logo and menu) in view */
+  object-position: top;
 }
 
 /* Shown when a project has no screenshot yet */
