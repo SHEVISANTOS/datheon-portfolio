@@ -1,17 +1,46 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './Navbar.css'
 
 // To add a section to the menu, add one line here.
+// "id" must match the id of the <section> it links to.
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Contact', id: 'contact' },
 ]
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+
+  // Watch the sections and remember which one is in the middle of the screen
+  useEffect(() => {
+    function handleIntersect(entries) {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id)
+        }
+      })
+    }
+
+    // The negative margins shrink the watched area to a thin line across
+    // the middle of the screen, so only one section touches it at a time.
+    const observer = new IntersectionObserver(handleIntersect, {
+      rootMargin: '-50% 0px -50% 0px',
+    })
+
+    navLinks.forEach((link) => {
+      const section = document.getElementById(link.id)
+      if (section) {
+        observer.observe(section)
+      }
+    })
+
+    // Stop watching when the navbar is removed from the page
+    return () => observer.disconnect()
+  }, [])
 
   function toggleMenu() {
     setIsMenuOpen(!isMenuOpen)
@@ -45,13 +74,22 @@ function Navbar() {
         </button>
 
         <ul id="nav-links" className={linksClassName}>
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={closeMenu}>
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.id === activeSection
+
+            return (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  className={isActive ? 'active' : ''}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={closeMenu}
+                >
+                  {link.label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </nav>
     </header>

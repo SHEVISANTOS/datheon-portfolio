@@ -22,6 +22,18 @@
   box-sizing: border-box;
 }
 
+/* Clicking a #link glides to the section instead of jumping */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect people who turned off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   min-height: 100vh;
