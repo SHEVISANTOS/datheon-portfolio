@@ -1,0 +1,17 @@
+.section-title {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.section-title h2 {
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 0.4rem;
+  font-size: 1.75rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.section-title p {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+}

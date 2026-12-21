@@ -1,0 +1,69 @@
+/* Mobile first: one column of skill cards. */
+
+.about {
+  padding: 4rem 1.25rem;
+  background-color: var(--surface);
+  scroll-margin-top: var(--navbar-height);
+}
+
+.about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-text {
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.skill-card {
+  padding: 1.25rem;
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.skill-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tags li {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+  background-color: var(--surface);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 999px;
+}
+
+/* Tablet: two columns */
+@media (min-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: three columns */
+@media (min-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
