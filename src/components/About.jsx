@@ -13,7 +13,8 @@ function About() {
           <p>
             I studied Information and Communication Technology at Mbeya
             University of Science and Technology. Today I work as an
-            Operational/Technical Platform Administrator, keeping systems
+            Operational/Technical Platform Administrator at VOT Mwanza
+            Limited, keeping systems
             running and helping people use them well.
           </p>
           <p>
