@@ -14,6 +14,22 @@
   font-family: 'Poppins', system-ui, sans-serif;
   color: var(--text);
   background-color: var(--bg);
+  /* Tells the browser to draw scrollbars etc. in dark colours */
+  color-scheme: dark;
+}
+
+/* Light mode: ThemeToggle puts data-theme="light" on <html>,
+   and these values replace the dark ones above. */
+:root[data-theme='light'] {
+  --bg: #f8fafc;
+  --surface: #e9eef5;
+  /* A darker green, so it is easier to read on a white background */
+  --accent: #16a34a;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+
+  color-scheme: light;
 }
 
 *,

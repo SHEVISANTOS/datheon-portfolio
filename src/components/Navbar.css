@@ -29,6 +29,13 @@
   color: var(--accent);
 }
 
+/* Holds the links, theme toggle and menu button on the right */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .menu-button {
   padding: 0.25rem 0.6rem;
   font-size: 1.5rem;

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import ThemeToggle from './ThemeToggle.jsx'
 import './Navbar.css'
 
 // To add a section to the menu, add one line here.
@@ -62,35 +63,39 @@ function Navbar() {
           Mbogo<span className="logo-dot">.</span>
         </a>
 
-        <button
-          type="button"
-          className="menu-button"
-          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isMenuOpen}
-          aria-controls="nav-links"
-          onClick={toggleMenu}
-        >
-          {isMenuOpen ? '✕' : '☰'}
-        </button>
+        <div className="navbar-actions">
+          <ul id="nav-links" className={linksClassName}>
+            {navLinks.map((link) => {
+              const isActive = link.id === activeSection
 
-        <ul id="nav-links" className={linksClassName}>
-          {navLinks.map((link) => {
-            const isActive = link.id === activeSection
+              return (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    className={isActive ? 'active' : ''}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={closeMenu}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
 
-            return (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  className={isActive ? 'active' : ''}
-                  aria-current={isActive ? 'location' : undefined}
-                  onClick={closeMenu}
-                >
-                  {link.label}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className="menu-button"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="nav-links"
+            onClick={toggleMenu}
+          >
+            {isMenuOpen ? '✕' : '☰'}
+          </button>
+        </div>
       </nav>
     </header>
   )
