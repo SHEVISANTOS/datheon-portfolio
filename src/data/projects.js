@@ -2,6 +2,7 @@ import volunteersImg from '../assets/projects/volunteers-of-tanzania.jpg'
 import educationImg from '../assets/projects/vot-mwanza-education.jpg'
 import consultingImg from '../assets/projects/vot-consulting.jpg'
 import staysImg from '../assets/projects/vot-stays.jpg'
+import tripPilotImg from '../assets/projects/trippilot-ai.jpg'
 import houseFindingImg from '../assets/projects/vot-house-finding.jpg'
 
 // To add a project, add one object to this list. No component changes needed.
@@ -53,7 +54,7 @@ const projects = [
     title: 'TripPilot AI',
     description:
       'AI travel planner that builds trips around your budget, with visa guidance and flight and hotel comparison.',
-    image: null,
+    image: tripPilotImg,
     tags: ['Python', 'Django', 'AI'],
     category: 'Web App',
     liveUrl: 'https://tripilotai.com/',
