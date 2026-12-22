@@ -8,19 +8,22 @@ function About() {
       <div className="about-inner">
         <SectionTitle title="About Me" subtitle="Who I am and what I work with" />
 
-        {/* DRAFT: rewrite these two paragraphs in your own words */}
         <div className="about-text">
           <p>
             I studied Information and Communication Technology at Mbeya
             University of Science and Technology. Today I work as an
             Operational/Technical Platform Administrator at VOT Mwanza
-            Limited, keeping systems
-            running and helping people use them well.
+            Limited, where I look after the company's websites, booking
+            platforms and learning system, and set up every new tool the
+            team starts using.
           </p>
           <p>
-            I enjoy building web applications that are simple to use and
-            easy to maintain, and I am growing my full stack skills through
-            the Datheon internship.
+            Before that I worked in IT support and networking, first as an
+            intern at Russeta Technologies and then as an ICT Officer at
+            Geita Town Council, fixing computers, configuring networks and
+            writing Python scripts to automate routine work. Now I am
+            sharpening my frontend skills with React through the Datheon
+            internship, so I can build the platforms as well as run them.
           </p>
         </div>
 

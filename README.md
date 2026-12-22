@@ -2,7 +2,7 @@
 
 My personal portfolio: who I am, the platforms I work on, my experience, and how to reach me. Built with React + Vite as Task 1 of the Datheon Full Stack Web Development internship.
 
-🔗 **Live demo:** _coming soon (Netlify)_
+🔗 **Live demo:** https://mbogo-datheon-portfolio-two.vercel.app/
 
 ## Screenshots
 
